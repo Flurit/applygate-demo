@@ -2,7 +2,7 @@
 
 This repository shows the [applygate](https://github.com/Flurit/applygate) plan check on a pull request. It runs on every pull request, after `terraform plan`, and comments its verdict next to the diff.
 
-**See it:** [the demo pull request](PR_URL). It turns on `storage_encrypted` for the orders database, which looks like a security fix. Terraform can only do that by destroying the database and creating a new one, and the plan says so in one line among many. applygate blocks it and says why.
+**See it:** [the demo pull request](https://github.com/Flurit/applygate-demo/pull/1). It turns on `storage_encrypted` for the orders database, which looks like a security fix. Terraform can only do that by destroying the database and creating a new one, and the plan says so in one line among many. applygate blocks it and says why.
 
 ## What is here
 
