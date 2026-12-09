@@ -29,6 +29,7 @@ resource "aws_db_instance" "orders" {
   password                = "not-a-real-password"
   deletion_protection     = true
   skip_final_snapshot     = false
+  storage_encrypted       = true
   backup_retention_period = 7
 }
 
