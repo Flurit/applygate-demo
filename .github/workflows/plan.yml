@@ -1,0 +1,29 @@
+name: plan
+on:
+  pull_request:
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write # for the comment only
+    concurrency:
+      group: plan-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+      # -refresh=false because this demo has no AWS account: the provider has
+      # mock keys and the committed state stands in for the real database. In
+      # your own pipeline, plan as you always do.
+      - run: terraform init -input=false && terraform plan -input=false -refresh=false -lock=false -out=tfplan
+        working-directory: envs/prod
+      - uses: Flurit/applygate@c6ee8a02b4c3630834a978371cec339c01214bab # v0.8.0
+        with:
+          plan: tfplan
+          working-directory: envs/prod
+          trust-config: true # read .applygate.yaml: envs/prod is a protected environment
+          comment: true
